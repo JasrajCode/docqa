@@ -4,6 +4,8 @@ Upload PDF documents and ask natural language questions about them. Answers are 
 
 **Live demo:** https://docqa-vnac.onrender.com
 
+**Companion project:** [docqa-agent](https://github.com/JasrajCode/docqa-agent) serves this app's document search to Claude and other AI assistants through a read-only MCP server, and adds a LangGraph agent that checks every citation, an evaluation harness, and a live API.
+
 ![Landing page](docs/images/landing.png)
 
 ---
