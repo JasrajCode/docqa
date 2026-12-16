@@ -1,11 +1,14 @@
-# Minor and patch updates are grouped; majors open separate PRs.
+# Monthly, minor and patch updates grouped. Major versions are upgraded manually.
 # Docker base image excluded: Node 22 is pinned with CI.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
     groups:
       npm-minor-and-patch:
@@ -15,7 +18,10 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       github-actions:
         patterns: ["*"]
