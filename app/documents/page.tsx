@@ -21,7 +21,7 @@ export default async function DocumentsPage() {
       <header className="bg-zinc-900 border-b border-zinc-800 px-6 py-4 flex items-center justify-between gap-4">
         <h1 className="text-xl font-semibold text-zinc-100 shrink-0">DocQA</h1>
         <div className="flex items-center gap-3 min-w-0">
-          <span className="text-sm text-zinc-500 truncate hidden sm:block">{session.user.email}</span>
+          <span className="text-sm text-zinc-400 truncate hidden sm:block">{session.user.email}</span>
           <SignOutButton />
         </div>
       </header>
@@ -31,7 +31,7 @@ export default async function DocumentsPage() {
           <h2 className="text-2xl font-bold text-zinc-100 mb-1">
             Your Documents
           </h2>
-          <p className="text-zinc-500 text-sm">
+          <p className="text-zinc-400 text-sm">
             Upload a PDF to start asking questions about it.
           </p>
         </div>
@@ -39,7 +39,7 @@ export default async function DocumentsPage() {
         <UploadDropzone />
 
         {documents.length === 0 ? (
-          <div className="mt-8 text-center py-16 text-zinc-600">
+          <div className="mt-8 text-center py-16 text-zinc-400">
             No documents yet. Upload a PDF to get started.
           </div>
         ) : (

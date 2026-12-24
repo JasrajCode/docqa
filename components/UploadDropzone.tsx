@@ -144,30 +144,33 @@ function ActiveUploadDropzone() {
       {state.status === "idle" && (
         <>
           <p className="text-3xl mb-2">📂</p>
-          <p className="font-medium text-zinc-300">
+          {/* Clicks bubble to the dropzone, which opens the file picker */}
+          <button type="button" className="font-medium text-zinc-300 cursor-pointer">
             Drop a PDF here, or click to browse
-          </p>
-          <p className="text-sm text-zinc-600 mt-1">PDF files only · max 10MB</p>
+          </button>
+          <p className="text-sm text-zinc-400 mt-1">PDF files only · max 10MB</p>
         </>
       )}
 
-      {state.status === "uploading" && (
-        <p className="text-zinc-300 font-medium">{state.progress}</p>
-      )}
+      <div role="status">
+        {state.status === "uploading" && (
+          <p className="text-zinc-300 font-medium">{state.progress}</p>
+        )}
 
-      {state.status === "processing" && (
-        <p className="text-zinc-300 font-medium">
-          Extracting text and building the search index…
-        </p>
-      )}
+        {state.status === "processing" && (
+          <p className="text-zinc-300 font-medium">
+            Extracting text and building the search index…
+          </p>
+        )}
 
-      {state.status === "done" && (
-        <p className="text-emerald-400 font-medium">Done! Document is ready.</p>
-      )}
+        {state.status === "done" && (
+          <p className="text-emerald-400 font-medium">Done! Document is ready.</p>
+        )}
 
-      {state.status === "error" && (
-        <p className="text-red-400 font-medium">{state.message}</p>
-      )}
+        {state.status === "error" && (
+          <p className="text-red-400 font-medium">{state.message}</p>
+        )}
+      </div>
     </div>
   );
 }

@@ -13,7 +13,7 @@ export default async function DemoPage() {
     return (
       <main className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
         <h1 className="text-2xl font-bold text-zinc-100 mb-2">Demo unavailable</h1>
-        <p className="text-zinc-500 mb-6">The demo isn&apos;t configured right now.</p>
+        <p className="text-zinc-400 mb-6">The demo isn&apos;t configured right now.</p>
         <Link
           href="/login"
           className="px-4 py-2 bg-zinc-100 text-zinc-900 rounded-xl text-sm font-medium hover:bg-white transition-colors"
@@ -45,7 +45,7 @@ export default async function DemoPage() {
           <h2 className="text-2xl font-bold text-zinc-100 mb-1">
             Your Documents
           </h2>
-          <p className="text-zinc-500 text-sm">
+          <p className="text-zinc-400 text-sm">
             Explore the demo document below - sign in to upload your own.
           </p>
         </div>
@@ -53,7 +53,7 @@ export default async function DemoPage() {
         <UploadDropzone disabled />
 
         {documents.length === 0 ? (
-          <div className="mt-8 text-center py-16 text-zinc-600">
+          <div className="mt-8 text-center py-16 text-zinc-400">
             Demo document not found.
           </div>
         ) : (

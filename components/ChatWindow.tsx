@@ -87,12 +87,17 @@ export function ChatWindow({
   }
 
   return (
-    <div className="flex flex-col flex-1 min-h-0">
+    <main className="flex flex-col flex-1 min-h-0">
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4">
+      <div
+        role="log"
+        aria-label="Conversation"
+        aria-busy={status === "submitted" || status === "streaming"}
+        className="flex-1 overflow-y-auto px-6 py-6 space-y-4"
+      >
         {messages.length === 0 && (
           <div className="mt-12 sm:mt-16 text-center">
-            <p className="text-zinc-600 text-sm mb-6">
+            <p className="text-zinc-400 text-sm mb-6">
               Ask a question about this document.
             </p>
             {examplePrompts.length > 0 && !limitReached && (
@@ -161,7 +166,7 @@ export function ChatWindow({
                             <span className="font-semibold text-zinc-300">
                               Source {s.index}
                             </span>
-                            <span className="text-zinc-500 text-[11px]">
+                            <span className="text-zinc-400 text-[11px]">
                               {(s.similarity * 100).toFixed(0)}% match · chunk #
                               {s.chunkIndex}
                             </span>
@@ -181,7 +186,7 @@ export function ChatWindow({
         {status === "streaming" && (
           <div className="flex justify-start">
             <div className="bg-zinc-800 border border-zinc-700 rounded-2xl rounded-bl-sm px-4 py-3">
-              <span className="text-zinc-500 text-sm animate-pulse">
+              <span className="text-zinc-400 text-sm animate-pulse">
                 Thinking…
               </span>
             </div>
@@ -216,8 +221,9 @@ export function ChatWindow({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={status !== "ready"}
+              aria-label="Ask a question about this document"
               placeholder="Ask a question about this document…"
-              className="flex-1 px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-xl text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-500 disabled:opacity-50"
+              className="flex-1 px-4 py-2.5 bg-zinc-800 border border-zinc-700 rounded-xl text-sm text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-500 disabled:opacity-50"
             />
             <button
               type="submit"
@@ -228,12 +234,12 @@ export function ChatWindow({
             </button>
           </div>
           {demoMode && maxQuestions !== undefined && (
-            <p className="text-xs text-zinc-500 text-center">
+            <p className="text-xs text-zinc-400 text-center">
               Demo mode · {Math.max(0, maxQuestions - questionsAsked)} of {maxQuestions} questions left
             </p>
           )}
         </form>
       )}
-    </div>
+    </main>
   );
 }

@@ -60,7 +60,7 @@ export function DocumentCard({
           <p className="font-medium text-zinc-100 line-clamp-2 wrap-break-word">
             {document.title}
           </p>
-          <p className="text-xs text-zinc-500 mt-0.5">
+          <p className="text-xs text-zinc-400 mt-0.5">
             {document._count.chunks > 0
               ? `${document._count.chunks} chunks`
               : "No chunks yet"}
@@ -88,7 +88,7 @@ export function DocumentCard({
           onClick={handleDelete}
           disabled={deleting || demoMode}
           title={demoMode ? "Sign in to delete documents" : "Delete document"}
-          className="text-zinc-600 hover:text-red-400 transition-colors disabled:hover:text-zinc-600 disabled:cursor-not-allowed cursor-pointer text-sm ml-auto sm:ml-0"
+          className="text-zinc-400 hover:text-red-400 transition-colors disabled:hover:text-zinc-400 disabled:cursor-not-allowed cursor-pointer text-sm ml-auto sm:ml-0"
           aria-label={demoMode ? "Delete locked - sign in to delete" : "Delete document"}
         >
           {deleting ? (

@@ -31,7 +31,7 @@ export default async function HomePage() {
           Sign in
         </Link>
         
-        <p className="text-xs text-zinc-600 mt-1">
+        <p className="text-xs text-zinc-400 mt-1">
           Sign in to upload your own documents
         </p>
       </div>

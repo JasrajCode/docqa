@@ -25,7 +25,7 @@ export default async function ChatPage({ params }: Props) {
       <header className="bg-zinc-900 border-b border-zinc-800 px-6 py-4 flex items-center gap-4">
         <Link
           href="/documents"
-          className="text-zinc-500 hover:text-zinc-200 transition-colors text-sm"
+          className="text-zinc-400 hover:text-zinc-200 transition-colors text-sm"
         >
           ← Back
         </Link>
