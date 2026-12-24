@@ -20,7 +20,7 @@ interface Source {
   documentId: string;
   chunkIndex: number;
   content: string;
-  similarity: number;
+  similarity: number | null;
 }
 
 const DEMO_COUNT_KEY = "docqa.demoQuestionCount";
@@ -167,7 +167,10 @@ export function ChatWindow({
                               Source {s.index}
                             </span>
                             <span className="text-zinc-400 text-[11px]">
-                              {(s.similarity * 100).toFixed(0)}% match · chunk #
+                              {s.similarity === null
+                                ? "Document intro"
+                                : `${(s.similarity * 100).toFixed(0)}% match`}{" "}
+                              · chunk #
                               {s.chunkIndex}
                             </span>
                           </div>

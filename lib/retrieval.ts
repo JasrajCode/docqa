@@ -70,7 +70,7 @@ export async function getDocumentLeadChunks(
       c."documentId",
       c.content,
       c."chunkIndex",
-      1.0 AS similarity
+      NULL::float8 AS similarity
     FROM "Chunk" c
     INNER JOIN "Document" d ON d.id = c."documentId"
     WHERE d."userId" = ${userId}

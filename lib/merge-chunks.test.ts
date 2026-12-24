@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mergeChunks, type RetrievedChunk } from "@/lib/merge-chunks";
 
-const chunk = (id: string, similarity = 0.5): RetrievedChunk => ({
+const chunk = (id: string, similarity: number | null = 0.5): RetrievedChunk => ({
   id,
   documentId: "doc1",
   content: `content of ${id}`,
@@ -23,11 +23,9 @@ describe("mergeChunks (hybrid retrieval: lead chunks + top-K)", () => {
     expect(ids(mergeChunks(lead, semantic))).toEqual(["a", "b", "c", "x", "y"]);
   });
 
-  it("keeps the lead copy when a chunk appears in both lists", () => {
-    // Lead chunks carry a placeholder similarity of 1.0; the semantic copy has the real score.
-    const merged = mergeChunks([chunk("a", 1.0)], [chunk("a", 0.83)]);
-    expect(merged).toHaveLength(1);
-    expect(merged[0].similarity).toBe(1.0);
+  it("scores a lead chunk only when search also found it", () => {
+    const merged = mergeChunks([chunk("a", null), chunk("b", null)], [chunk("x", 0.9), chunk("b", 0.83)]);
+    expect(merged.map((c) => [c.id, c.similarity])).toEqual([["a", null], ["b", 0.83], ["x", 0.9]]);
   });
 
   it("never returns duplicate ids, even with heavy overlap", () => {

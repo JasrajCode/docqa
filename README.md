@@ -27,7 +27,7 @@ Sign in with GitHub and you get a personal document library. Drop in a PDF, wait
 
 ![Authenticated document library with the upload dropzone and three uploaded PDFs](docs/images/library.png)
 
-Don't want to sign in, try the live demo which comes with a pre-loaded paper (the original RAG paper by Lewis et al.). Ask a question and the answer streams in with markdown formatting. Each answer also has an expandable sources panel that shows every chunk the model used, ranked by cosine similarity, so you can check the grounding for anything it tells you.
+Don't want to sign in, try the live demo which comes with a pre-loaded paper (the original RAG paper by Lewis et al.). Ask a question and the answer streams in with markdown formatting. Each answer also has an expandable sources panel that shows every chunk the model used, with its cosine similarity score (or "Document intro" for opening chunks that are always included), so you can check the grounding for anything it tells you.
 
 ![Demo chat with the sources panel expanded, showing chunk text and similarity scores](docs/images/chat.png)
 

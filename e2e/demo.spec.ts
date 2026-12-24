@@ -25,6 +25,8 @@ test("a visitor can try the demo and get an answer with its sources", async ({ p
   await expect(sources).toBeVisible();
   await sources.click();
   await expect(page.getByText(fixtures.chunks[4])).toBeVisible();
+  // The mock query vector matches exactly one chunk; lead chunks must not claim a perfect score.
+  await expect(page.getByText("100% match")).toHaveCount(1);
 
   // Retrieved chunks must be included in the model's context.
   const sent = await (await request.get(`${MOCK_LLM_URL}/__last-messages-request`)).json();
